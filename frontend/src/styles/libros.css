@@ -1,0 +1,461 @@
+.libros-container{
+
+  width:100%;
+
+  min-height:100vh;
+
+  padding:30px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dbeafe,
+    #eff6ff
+  );
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.libros-header{
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f4c81,
+    #2563eb
+  );
+
+  color:white;
+
+  padding:30px;
+
+  border-radius:28px;
+
+  margin-bottom:25px;
+
+  text-align:center;
+
+  box-shadow:
+  0 15px 40px rgba(15,76,129,.15);
+}
+
+.libros-header h1{
+
+  font-size:2rem;
+
+  margin-bottom:8px;
+}
+
+.libros-header h3{
+
+  font-weight:400;
+}
+
+/* ==========================
+   GRID
+========================== */
+
+.dashboard-grid{
+
+  display:grid;
+
+  grid-template-columns:2fr 1fr;
+
+  gap:25px;
+
+  margin-bottom:25px;
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+
+.libro-form{
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:15px;
+}
+
+.libro-form h2{
+
+  color:#0f4c81;
+
+  text-align:center;
+}
+
+.libro-form input{
+
+  padding:15px;
+
+  border-radius:14px;
+
+  border:1px solid #dbe4ef;
+
+  background:white;
+
+  color:#1e293b;
+
+  font-size:15px;
+
+  transition:.3s;
+}
+
+.libro-form input::placeholder{
+
+  color:#94a3b8;
+}
+
+.libro-form input:focus{
+
+  outline:none;
+
+  border-color:#2563eb;
+
+  box-shadow:
+  0 0 0 4px rgba(37,99,235,.15);
+}
+
+/* ==========================
+   PANEL FUTURO
+========================== */
+
+.dashboard-panel{
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  text-align:center;
+}
+
+.dashboard-panel::before{
+
+  content:"📚";
+
+  font-size:3rem;
+
+  margin-bottom:15px;
+}
+
+.dashboard-panel h2{
+
+  color:#0f4c81;
+
+  margin-bottom:15px;
+}
+
+.dashboard-panel p{
+
+  color:#64748b;
+
+  margin-bottom:15px;
+
+  line-height:1.6;
+}
+
+.dashboard-panel ul{
+
+  list-style:none;
+}
+
+.dashboard-panel li{
+
+  padding:8px 0;
+
+  color:#334155;
+}
+
+/* ==========================
+   BOTONES PRINCIPALES
+========================== */
+
+.btn-principal,
+.btn-cancelar{
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.btn-principal{
+
+  background:#0f4c81;
+
+  color:white;
+}
+
+.btn-principal:hover{
+
+  background:#0b3a63;
+}
+
+.btn-cancelar{
+
+  background:#94a3b8;
+
+  color:white;
+}
+
+/* ==========================
+   TABLA
+========================== */
+
+.libros-table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  background:white;
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+}
+
+.libros-table thead{
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f4c81,
+    #2563eb
+  );
+
+  color:white;
+}
+
+.libros-table th,
+.libros-table td{
+
+  padding:18px;
+
+  text-align:left;
+}
+
+.libros-table tbody tr{
+
+  border-bottom:1px solid #eef2f7;
+
+  transition:.2s;
+}
+
+.libros-table tbody tr:nth-child(even){
+
+  background:#fafcff;
+}
+
+.libros-table tbody tr:hover{
+
+  background:#f1f5f9;
+}
+
+/* ==========================
+   STOCK
+========================== */
+
+.stock-badge{
+
+  display:inline-block;
+
+  min-width:50px;
+
+  text-align:center;
+
+  padding:6px 12px;
+
+  border-radius:999px;
+
+  background:#dcfce7;
+
+  color:#166534;
+
+  font-weight:600;
+}
+
+/* ==========================
+   ACCIONES
+========================== */
+
+.libros-table td:last-child{
+
+  white-space:nowrap;
+}
+
+.btn-editar,
+.btn-eliminar{
+
+  width:100px;
+
+  height:40px;
+
+  border:none;
+
+  border-radius:10px;
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.btn-editar{
+
+  background:#2563eb;
+
+  margin-right:8px;
+}
+
+.btn-eliminar{
+
+  background:#dc2626;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover{
+
+  transform:translateY(-2px);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:900px){
+
+  .dashboard-grid{
+
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:768px){
+
+  .libros-container{
+
+    padding:15px;
+  }
+
+  .libros-table{
+
+    display:block;
+
+    overflow-x:auto;
+  }
+}.libros-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn-logout{
+  background:#DC2626;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-logout:hover{
+  transform:translateY(-2px);
+}.mensaje-reserva{
+    position: fixed;
+    top:20px;
+    right:20px;
+    background:#198754;
+    color:white;
+    padding:15px 22px;
+    border-radius:10px;
+    font-weight:bold;
+    box-shadow:0 4px 15px rgba(0,0,0,.25);
+    z-index:9999;
+    animation:aparecer .3s;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(-15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}.estado-pendiente{
+    background:#ffc107;
+    color:#000;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.estado-entregado{
+    background:#198754;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+.estado-prestado{
+
+background:#198754;
+color:white;
+padding:5px 12px;
+border-radius:20px;
+font-weight:bold;
+
+}
+
+.estado-devuelto{
+
+background:#0d6efd;
+color:white;
+padding:5px 12px;
+border-radius:20px;
+font-weight:bold;
+
+}
