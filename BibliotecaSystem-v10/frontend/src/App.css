@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. REGLAS Y FONDO GLOBAL (ELIMINA LA FRANJA NEGRA DE ABAJO)
+   ========================================================================== */
+:root {
+  --color-primary: #0f4c81;
+  --color-primary-hover: #0b3a63;
+  --color-accent: #2563eb;
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+  
+  --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 15px 35px rgba(15, 76, 129, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  height: auto !important; /* Permite que el fondo azul se expanda dinámicamente */
+  background: var(--bg-gradient) !important;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-text-main);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. COMPONENTE REUTILIZABLE: LIQUID GLASS CARD
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  padding: 24px;
+}
+
+/* ==========================================================================
+   3. BOTONES GLOBALES CON ESTILO TÁCTIL (TECLA)
+   ========================================================================== */
+button {
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-principal,
+.btn-logout,
+.btn-editar,
+.btn-eliminar,
+.btn-cancelar {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.btn-principal {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+}
+
+.btn-principal:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.35);
+}
+
+.btn-principal:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-principal.active {
+  background: var(--color-accent);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-logout {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn-logout:hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-editar {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.btn-editar:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.btn-eliminar {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+}
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: #94a3b8;
+  color: #ffffff;
+}
+
+.btn-cancelar:hover {
+  background: #64748b;
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   4. ETIQUETAS, BADGES Y MENSAJES DE ESTADO
+   ========================================================================== */
+.stock-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.stock-badge.in-stock {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.stock-badge.no-stock {
+  background: rgba(239, 68, 68, 0.15);
+  color: #b91c1c;
+}
+
+.categoria-badge {
+  background: rgba(15, 76, 129, 0.08);
+  color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.estado-pendiente {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.estado-prestado {
+  background: rgba(59, 130, 246, 0.15);
+  color: #1d4ed8;
+}
+
+.estado-entregado, .estado-devuelto {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.check-done {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.mensaje-reserva {
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  border-left: 4px solid var(--color-accent);
+}
+
+.status-message {
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.status-message.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.status-message.success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
