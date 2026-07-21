@@ -1,0 +1,485 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Fondo azul original suave */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #dbeafe,
+    #eff6ff
+  );
+  overflow-x: hidden;
+  color: #1e293b;
+}
+
+/* Contenedor Principal */
+.libros-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ==========================================================================
+   Efecto Reutilizable Liquid Glass
+   ========================================================================== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow: 
+    0 15px 35px rgba(15, 76, 129, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  padding: 24px;
+}
+
+/* ==========================================================================
+   Header Navbar
+   ========================================================================== */
+.libros-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-user-info h1 {
+  font-size: 1.5rem;
+  color: #0f4c81;
+  font-weight: 700;
+}
+
+.header-user-info h3 {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.header-user-info span {
+  color: #0f4c81;
+  font-weight: 600;
+}
+
+.header-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Botones Táctiles (Efecto Tecla)
+   ========================================================================== */
+.btn-principal,
+.btn-logout,
+.btn-editar,
+.btn-eliminar,
+.btn-cancelar {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-principal {
+  background: #0f4c81;
+  color: white;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+}
+
+.btn-principal:hover {
+  background: #0b3a63;
+  transform: translateY(-2px);
+}
+
+.btn-principal:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-principal.active {
+  background: #2563eb;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-logout {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn-logout:hover {
+  background: #dc2626;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-editar {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-editar:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.btn-eliminar {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: #94a3b8;
+  color: white;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Formulario y Dashboard Grid
+   ========================================================================== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.libro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.libro-form h2, .section-title, .dashboard-panel h2 {
+  color: #0f4c81;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.input-group input, .libro-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #dbe4ef;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.input-group input:focus, .libro-form input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dashboard-panel ul {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+}
+
+/* ==========================================================================
+   Tablas Estilizadas
+   ========================================================================== */
+.table-container {
+  overflow-x: auto;
+}
+
+.libros-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.libros-table th {
+  padding: 14px 16px;
+  color: #0f4c81;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(15, 76, 129, 0.1);
+  font-size: 0.9rem;
+}
+
+.libros-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.libros-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.font-semibold {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Badges de Estado */
+.stock-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.stock-badge.in-stock {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.stock-badge.no-stock {
+  background: rgba(239, 68, 68, 0.15);
+  color: #b91c1c;
+}
+
+.categoria-badge {
+  background: rgba(15, 76, 129, 0.08);
+  color: #0f4c81;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.estado-pendiente {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.estado-prestado {
+  background: rgba(59, 130, 246, 0.15);
+  color: #1d4ed8;
+}
+
+.estado-entregado, .estado-devuelto {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.check-done {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Mensajes Alerta */
+.mensaje-reserva {
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #0f4c81;
+  border-left: 4px solid #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .libros-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}/* ==========================================================================
+   ESTILOS DE PERFIL COMPACTO (UNA SOLA TARJETA Y DOS COLUMNAS)
+   ========================================================================== */
+
+.perfil-card-single {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 30px;
+}
+
+.perfil-header-compact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.perfil-header-compact h2 {
+  color: #0f4c81;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.perfil-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(15, 76, 129, 0.1);
+  border: 1px solid rgba(15, 76, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.perfil-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 30px;
+  align-items: start;
+  margin-top: 15px;
+}
+
+.perfil-info-section h3,
+.perfil-security-section h3 {
+  font-size: 1rem;
+  color: #0f4c81;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Campos de información agrupados ajustados */
+.info-fields-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(219, 228, 239, 0.8);
+  color: #0f172a;
+  font-size: 0.88rem;
+}
+
+/* Separador Vertical */
+.vertical-divider {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 76, 129, 0) 0%,
+    rgba(15, 76, 129, 0.15) 50%,
+    rgba(15, 76, 129, 0) 100%
+  );
+}
+
+/* Formulario compacto de contraseña */
+.password-form-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-form-compact .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.password-form-compact label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.password-form-compact input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #dbe4ef;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.password-form-compact input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Responsivo para móviles */
+@media (max-width: 850px) {
+  .perfil-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+}
