@@ -1,0 +1,996 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. REGLAS Y FONDO GLOBAL
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  height: auto !important;
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%) !important;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. CONTENEDOR Y TARJETAS LIQUID GLASS
+   ========================================================================== */
+.libros-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  min-height: 100vh;
+  height: auto;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 35px rgba(15, 76, 129, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+  padding: 24px;
+}
+
+/* ==========================================================================
+   3. ESTILOS OBLIGATORIOS DE BOTONES
+   ========================================================================== */
+button {
+  font-family: 'Poppins', sans-serif !important;
+  outline: none;
+}
+
+button.btn-principal,
+button.btn-logout,
+button.btn-editar,
+button.btn-eliminar,
+button.btn-cancelar {
+  padding: 10px 18px !important;
+  border-radius: 12px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+}
+
+button.btn-principal {
+  background: #0f4c81 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25) !important;
+}
+
+button.btn-principal:hover {
+  background: #0b3a63 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.35) !important;
+}
+
+button.btn-principal:active {
+  transform: translateY(1px) scale(0.97) !important;
+}
+
+button.btn-principal.active {
+  background: #2563eb !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+button.btn-logout {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #dc2626 !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+
+button.btn-logout:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+button.btn-editar {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25) !important;
+}
+
+button.btn-editar:hover {
+  background: #2563eb !important;
+  transform: translateY(-2px) !important;
+}
+
+button.btn-eliminar {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25) !important;
+}
+
+button.btn-eliminar:hover {
+  background: #dc2626 !important;
+  transform: translateY(-2px) !important;
+}
+
+button.btn-cancelar {
+  background: #94a3b8 !important;
+  color: #ffffff !important;
+}
+
+button.btn-sm {
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   4. ESTRUCTURA DE LA PÁGINA (NAVBAR, DASHBOARD Y FORMULARIO)
+   ========================================================================== */
+.libros-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-user-info h1 {
+  font-size: 1.5rem;
+  color: #0f4c81;
+  font-weight: 700;
+}
+
+.header-user-info h3 {
+  font-size: 0.95rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.header-user-info span {
+  color: #0f4c81;
+  font-weight: 600;
+}
+
+.header-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-column-left,
+.dashboard-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.libro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.libro-form h2, .section-title, .dashboard-panel h2 {
+  color: #0f4c81;
+  font-size: 1.25rem;
+  margin-bottom: 5px;
+}
+
+.input-group input, .libro-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #dbe4ef;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-group input:focus, .libro-form input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   5. PANEL ESTADÍSTICO ADMIN Y PANEL ESTUDIANTE
+   ========================================================================== */
+.metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.metric-box {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(15, 76, 129, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.metric-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f4c81;
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.top-books-section h3 {
+  font-size: 0.9rem;
+  color: #1e293b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.top-books-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top-books-list li {
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.book-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.count-badge {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+
+/* Panel Estudiante */
+.student-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.active-badge {
+  background: rgba(15, 76, 129, 0.12);
+  color: #0f4c81;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.student-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.recommendation-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(219, 234, 254, 0.6) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(15, 76, 129, 0.05);
+}
+
+.tag-recommendation {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: uppercase;
+}
+
+.student-info-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(219, 228, 239, 0.8);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   6. CARGA MASIVA EXCEL (ESTILOS GLOBALES AUTOMÁTICOS)
+   ========================================================================== */
+.dashboard-column-right button,
+.dashboard-column-right a,
+.carga-masiva-container button,
+.carga-masiva-container a {
+  font-family: 'Poppins', sans-serif !important;
+  text-decoration: none !important;
+}
+
+.dashboard-column-right a,
+.carga-masiva-container a,
+.btn-descargar-excel {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+  transition: all 0.2s ease !important;
+  margin: 6px 0;
+}
+
+.dashboard-column-right a:hover,
+.carga-masiva-container a:hover,
+.btn-descargar-excel:hover {
+  background: #059669 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35) !important;
+}
+
+.dashboard-column-right button:not(.btn-principal):not(.btn-logout),
+.carga-masiva-container button,
+.btn-subir-excel {
+  background: #0f4c81 !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  border-radius: 10px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25) !important;
+  transition: all 0.2s ease !important;
+  margin: 6px 0;
+}
+
+.dashboard-column-right button:not(.btn-principal):not(.btn-logout):hover,
+.carga-masiva-container button:hover,
+.btn-subir-excel:hover {
+  background: #0b3a63 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.35) !important;
+}
+
+input[type="file"] {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.82rem;
+  color: #475569;
+  margin: 8px 0;
+}
+
+input[type="file"]::file-selector-button {
+  background: #ffffff !important;
+  color: #0f4c81 !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-family: 'Poppins', sans-serif !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  margin-right: 8px;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #f1f5f9 !important;
+  border-color: #0f4c81 !important;
+}
+
+/* ==========================================================================
+   7. TABLAS, CATÁLOGO Y BADGES
+   ========================================================================== */
+.table-container {
+  overflow-x: auto;
+}
+
+.libros-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.libros-table th {
+  padding: 14px 16px;
+  color: #0f4c81;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(15, 76, 129, 0.1);
+  font-size: 0.9rem;
+}
+
+.libros-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.libros-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.font-semibold {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.stock-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.stock-badge.in-stock {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.stock-badge.no-stock {
+  background: rgba(239, 68, 68, 0.15);
+  color: #b91c1c;
+}
+
+.categoria-badge {
+  background: rgba(15, 76, 129, 0.08);
+  color: #0f4c81;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.estado-pendiente {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.estado-prestado {
+  background: rgba(59, 130, 246, 0.15);
+  color: #1d4ed8;
+}
+
+.estado-entregado, .estado-devuelto {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.check-done {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.mensaje-reserva {
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #0f4c81;
+  border-left: 4px solid #2563eb;
+}
+
+/* Catálogo por Tarjetas (Estudiante) */
+.catalog-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pill-btn {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(219, 228, 239, 0.9) !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.pill-btn.active {
+  background: #0f4c81 !important;
+  color: #ffffff !important;
+  border-color: #0f4c81 !important;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2) !important;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.book-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.05);
+  transition: all 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(15, 76, 129, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.book-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-icon {
+  font-size: 1.5rem;
+  background: rgba(15, 76, 129, 0.08);
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.book-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-card-body h3 {
+  font-size: 1rem;
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.book-author {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   8. GESTIÓN DE RESERVAS ADMIN Y BÚSQUEDA
+   ========================================================================== */
+.admin-reservas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.status-counters {
+  display: flex;
+  gap: 10px;
+}
+
+.counter-item {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(219, 228, 239, 0.8);
+  padding: 6px 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.counter-item span {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.counter-item strong {
+  font-size: 1.1rem;
+  color: #0f4c81;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 400px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* Input de Búsqueda (Texto visible en color oscuro) */
+.search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 36px !important;
+  border-radius: 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-size: 0.88rem !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Color del texto del placeholder */
+.search-box input::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* Efecto al hacer foco para escribir */
+.search-box input:focus {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+.filter-tabs {
+  display: flex;
+  background: rgba(15, 76, 129, 0.08);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: none !important;
+  border: none !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background: #ffffff !important;
+  color: #0f4c81 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-icon {
+  background: rgba(15, 76, 129, 0.1);
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.empty-table-msg {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   9. ESTILOS DE PERFIL
+   ========================================================================== */
+.perfil-card-single {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px 35px;
+}
+
+.perfil-header-compact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.perfil-title {
+  color: #0f4c81 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+}
+
+.perfil-subtitle {
+  color: #64748b;
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.perfil-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(15, 76, 129, 0.1);
+  border: 1px solid rgba(15, 76, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.glass-divider {
+  border: none;
+  height: 1px;
+  background: rgba(15, 76, 129, 0.15);
+  margin: 20px 0;
+}
+
+.perfil-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 30px;
+  align-items: start;
+  text-align: left;
+}
+
+.sub-title-blue {
+  font-size: 1.05rem;
+  color: #0f4c81 !important;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.info-fields-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dbe4ef;
+  color: #0f172a;
+  font-size: 0.88rem;
+}
+
+.vertical-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(15, 76, 129, 0.15);
+}
+
+.password-form-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.password-form-compact .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.password-form-compact label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.password-form-compact input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #dbe4ef;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.password-form-compact input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ==========================================================================
+   10. RESPONSIVO
+   ========================================================================== */
+@media (max-width: 850px) {
+  .libros-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .admin-reservas-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .perfil-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+}/* ==========================================================================
+   ESTILIZAR LA BARRA DE DESPLAZAMIENTO DE CATEGORÍAS
+   ========================================================================== */
+
+/* Tamaño y alto de la barra horizontal */
+.category-pills::-webkit-scrollbar {
+  height: 6px !important; /* Barra delgada */
+}
+
+/* Fondo del carril */
+.category-pills::-webkit-scrollbar-track {
+  background: rgba(15, 76, 129, 0.05) !important;
+  border-radius: 10px !important;
+}
+
+/* Deslizador (Thumb) */
+.category-pills::-webkit-scrollbar-thumb {
+  background: rgba(15, 76, 129, 0.25) !important;
+  border-radius: 10px !important;
+}
+
+/* Color al pasar el mouse por la barra */
+.category-pills::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 76, 129, 0.5) !important;
+}
+
+/* Compatibilidad para Firefox */
+.category-pills {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(15, 76, 129, 0.25) rgba(15, 76, 129, 0.05) !important;
+}
